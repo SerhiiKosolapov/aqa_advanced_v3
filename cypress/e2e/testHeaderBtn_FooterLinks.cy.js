@@ -1,6 +1,6 @@
 describe('Header and Footer UI elements', () => {
   beforeEach(() => {
-   cy.visit('https://guest:welcome2qauto@qauto.forstudy.space/', {
+    cy.visit('https://guest:welcome2qauto@qauto.forstudy.space/', {
      failOnStatusCode: false,
      timeout: 120000,
     });
