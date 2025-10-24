@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-10-24T18:03:00.033Z",
+    "end": "2025-10-24T18:03:02.712Z",
+    "duration": 2679,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "007f8dff-58ba-400a-ba4f-c0109960524f",
+      "title": "",
+      "fullFile": "cypress\\e2e\\testHeaderBtn_FooterLinks.cy.js",
+      "file": "cypress\\e2e\\testHeaderBtn_FooterLinks.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "95252bee-ab29-49d4-aee7-9ae218f30288",
+          "title": "Header and Footer UI elements",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should display all 6 header buttons",
+              "fullTitle": "Header and Footer UI elements should display all 6 header buttons",
+              "timedOut": null,
+              "duration": 1085,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('div.header_inner').within(() => {\n  cy.get('a.header_logo').find('svg').should('be.visible');\n  cy.contains('a', 'Home').should('be.visible');\n  cy.contains('button', 'About').should('be.visible');\n  cy.contains('button', 'Contacts').should('be.visible');\n  cy.contains('button', 'Guest log in').should('be.visible');\n  cy.contains('button', 'Sign In').should('be.visible');\n});",
+              "err": {},
+              "uuid": "3f6ad833-a1a0-4563-b3d8-ac301751bfc5",
+              "parentUUID": "95252bee-ab29-49d4-aee7-9ae218f30288",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should display all 7 footer links",
+              "fullTitle": "Header and Footer UI elements should display all 7 footer links",
+              "timedOut": null,
+              "duration": 637,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get('#contactsSection').within(() => {\n  cy.get('a[href*=\"https://www.facebook.com/Hillel.IT.School\"]').should('be.visible');\n  cy.get('a[href=\"https://t.me/ithillel_kyiv\"]').should('be.visible');\n  cy.get('a[href=\"https://www.youtube.com/user/HillelITSchool?sub_confirmation=1\"]').should('be.visible');\n  cy.get('a[href=\"https://www.linkedin.com/school/ithillel/\"]').should('be.visible');\n  cy.get('a[href=\"https://www.instagram.com/hillel_itschool/\"]').should('be.visible');\n  cy.contains('ithillel.ua').should('have.attr', 'href').and('include', 'ithillel.ua');\n  cy.contains('support@ithillel.ua').should('have.attr', 'href').and('include', 'mailto');\n});",
+              "err": {},
+              "uuid": "32d39f59-0587-4a0a-9f85-bf1cb726aedc",
+              "parentUUID": "95252bee-ab29-49d4-aee7-9ae218f30288",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "3f6ad833-a1a0-4563-b3d8-ac301751bfc5",
+            "32d39f59-0587-4a0a-9f85-bf1cb726aedc"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1722,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.0"
+    }
+  }
+}

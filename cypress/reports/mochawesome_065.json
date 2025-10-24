@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-10-24T18:07:42.907Z",
+    "end": "2025-10-24T18:07:47.018Z",
+    "duration": 4111,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "2eb8fb9e-9343-45f3-a2ee-e4156b1055cf",
+      "title": "",
+      "fullFile": "cypress\\e2e\\fuelExpenseTestBroken.cy.js",
+      "file": "cypress\\e2e\\fuelExpenseTestBroken.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "19af1a8b-0c20-4f69-a1bb-17799e553399",
+          "title": "Fuel expense test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should add fuel expense to BMW",
+              "fullTitle": "Fuel expense test should add fuel expense to BMW",
+              "timedOut": null,
+              "duration": 2812,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "_garagePage.default.openAddFuelExpenseModal();\n_garagePage.default.fillFuelExpenseForm({\n  liters: '40',\n  totalCost: '1200'\n});\n_garagePage.default.submitFuelExpenseForm();\n_garagePage.default.verifyFuelExpenseError(60000);",
+              "err": {
+                "message": "CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.\n\nhttps://on.cypress.io/click",
+                "estack": "CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.\n\nhttps://on.cypress.io/click\n    at mouseAction (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:114038:68)\n    at Context.click (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:114205:14)\n    at wrapped (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:145489:19)\nFrom Your Spec Code:\n    at Object.proxyGetter [as get] (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:80563:22)\n    at exists (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:150347:26)\n    at elExists (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:150362:10)\n    at ensureExistence (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:150543:22)\n    at onFailFn (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:150572:53)",
+                "diff": null
+              },
+              "uuid": "060c9a79-fbed-4c47-812d-92d1b36562ed",
+              "parentUUID": "19af1a8b-0c20-4f69-a1bb-17799e553399",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "060c9a79-fbed-4c47-812d-92d1b36562ed"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 2812,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.0"
+    }
+  }
+}
