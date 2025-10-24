@@ -25,6 +25,15 @@
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
 //нова команда для коректного заповнення полів
+Cypress.Commands.add('login', () => {
+  cy.request('POST', `${Cypress.env('baseUrl')}api/auth/login`, {
+    email: ('guest'),
+    password: ('welcome2qauto'),
+  }).then((resp) => {
+    window.localStorage.setItem('token', resp.body.token);
+  });
+});
+
 Cypress.Commands.add('fillValidFieldsExcept', (overrides = {}) => {
   const timestamp = Date.now();
   const defaultData = {
