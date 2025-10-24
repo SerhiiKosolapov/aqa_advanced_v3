@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-10-24T18:11:58.197Z",
+    "end": "2025-10-24T18:12:02.538Z",
+    "duration": 4341,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "15f10819-b957-4aa3-bd13-55581d8ccac1",
+      "title": "",
+      "fullFile": "cypress\\e2e\\fuelExpenseTest.cy.js",
+      "file": "cypress\\e2e\\fuelExpenseTest.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "60684f4d-84b1-42fc-be92-0017a2c1e27e",
+          "title": "Fuel expense test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should add fuel expense to BMW",
+              "fullTitle": "Fuel expense test should add fuel expense to BMW",
+              "timedOut": null,
+              "duration": 3150,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_garagePage.default.openAddFuelExpenseModal();\n_garagePage.default.fillFuelExpenseForm({\n  liters: '40',\n  totalCost: '1200'\n});\n_garagePage.default.submitFuelExpenseForm();\n_garagePage.default.verifyFuelExpenseError(60000);",
+              "err": {},
+              "uuid": "38b1e954-39be-4213-8406-3e5c9cb3c450",
+              "parentUUID": "60684f4d-84b1-42fc-be92-0017a2c1e27e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "38b1e954-39be-4213-8406-3e5c9cb3c450"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3150,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.0"
+    }
+  }
+}

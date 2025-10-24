@@ -25,14 +25,6 @@
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
 //нова команда для коректного заповнення полів
-Cypress.Commands.add('login', () => {
-  cy.request('POST', `${Cypress.env('baseUrl')}api/auth/login`, {
-    email: ('guest'),
-    password: ('welcome2qauto'),
-  }).then((resp) => {
-    window.localStorage.setItem('token', resp.body.token);
-  });
-});
 
 Cypress.Commands.add('fillValidFieldsExcept', (overrides = {}) => {
   const timestamp = Date.now();
@@ -53,19 +45,7 @@ Cypress.Commands.add('fillValidFieldsExcept', (overrides = {}) => {
   cy.get(('#signupRepeatPassword')).clear().type(data.confirmPassword, { sensitive: true });
 });
 
-Cypress.Commands.add('login', (email, password) => {
-  cy.visit('https://guest:welcome2qauto@qauto.forstudy.space/', {
-    failOnStatusCode: false,
-    timeout: 120000,
-  });
 
-  cy.contains('button', 'Sign In').click();
-
-  cy.get('input[name="email"]').clear().type(email);
-  cy.get('input[name="password"]').clear().type(password);
-
-  cy.contains('button', 'Login').should('not.be.disabled').click();
-});
 
 Cypress.Commands.overwrite('type', (originalFn, element, text, options) => {
   if (options && options.sensitive) {

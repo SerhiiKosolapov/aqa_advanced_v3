@@ -5,11 +5,6 @@ const env = require('../env/broken.env.js');
 describe('Fuel expense test', () => {
   beforeEach(() => {
     loginPage.open(env.baseUrl);
-
-    loginPage.loginWithForce('guest', 'welcome2qauto');
-
-    cy.contains('Sign In', { timeout: 10000 }).should('be.visible');
-
     loginPage.login(env.userEmail, env.userPassword);
 
   });

@@ -1,17 +1,11 @@
 class LoginPage {
   open(baseUrl) {
-    cy.visit(baseUrl, {
+      cy.visit(baseUrl, {
       failOnStatusCode: false,
       timeout: 120000,
+      pageLoadTimeout: 0,
     });
   }
-
-  loginWithForce(username, password) {
-    cy.get('input[name="username"]').type(username, { force: true });
-    cy.get('input[name="password"]').type(password, { force: true });
-    cy.contains('button', 'Войти').click();
-  }
-
 
   login(email, password) {
     cy.contains('button', 'Sign In').click();
