@@ -1,0 +1,219 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-10-24T18:12:08.449Z",
+    "end": "2025-10-24T18:12:32.891Z",
+    "duration": 24442,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "afae6ae2-4125-4cf6-a55f-c128653f1591",
+      "title": "",
+      "fullFile": "cypress\\e2e\\testForHM20_1.cy.js",
+      "file": "cypress\\e2e\\testForHM20_1.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "59b22b27-2f43-4958-b5c1-76e22f8f0b8d",
+          "title": "Header and Footer UI elements",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should show error for invalid and empty email",
+              "fullTitle": "Header and Footer UI elements should show error for invalid and empty email",
+              "timedOut": null,
+              "duration": 4865,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.fillValidFieldsExcept({\n  email: 'invalid-email'\n});\ncy.get('input[name=\"email\"]').clear();\ncy.contains('Email required').should('be.visible');\ncy.contains('button', 'Register').should('be.disabled');\ncy.fillValidFieldsExcept({\n  email: 'invalid-email'\n});\ncy.contains('Email is incorrect').should('be.visible');\ncy.contains('button', 'Register').should('be.disabled');\ncy.get('input[name=\"email\"]').should('have.css', 'border-color').and('eq', 'rgb(220, 53, 69)');",
+              "err": {},
+              "uuid": "5c2018bc-bcda-4a14-911a-98d776c5c32b",
+              "parentUUID": "59b22b27-2f43-4958-b5c1-76e22f8f0b8d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should show error for invalid name and last name",
+              "fullTitle": "Header and Footer UI elements should show error for invalid name and last name",
+              "timedOut": null,
+              "duration": 2608,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.fillValidFieldsExcept({\n  name: 'A',\n  lastName: 'f'\n});\ncy.contains('Name has to be from 2 to 20 characters long').should('be.visible');\ncy.contains('Last name has to be from 2 to 20 characters long').should('be.visible');\ncy.get('input[name=\"name\"]').should('have.css', 'border-color').and('eq', 'rgb(220, 53, 69)');\ncy.get('input[name=\"lastName\"]').should('have.css', 'border-color').and('eq', 'rgb(220, 53, 69)');\ncy.contains('button', 'Register').should('be.disabled');",
+              "err": {},
+              "uuid": "9383d221-f664-4b17-8462-ded3d195eec2",
+              "parentUUID": "59b22b27-2f43-4958-b5c1-76e22f8f0b8d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should show error for empty name and last name_v2",
+              "fullTitle": "Header and Footer UI elements should show error for empty name and last name_v2",
+              "timedOut": null,
+              "duration": 3430,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.fillValidFieldsExcept({\n  name: 'f',\n  lastName: 'ffdfsdsfsdfdssfdfsdfsddfsfsdsffsdsfdsfd'\n});\ncy.get('input[name=\"name\"]').clear();\ncy.get('input[name=\"lastName\"]').clear();\ncy.contains('Name required').should('be.visible');\ncy.contains('Last name required').should('be.visible');\ncy.get('input[name=\"name\"]').should('have.css', 'border-color').and('eq', 'rgb(220, 53, 69)');\ncy.get('input[name=\"lastName\"]').should('have.css', 'border-color').and('eq', 'rgb(220, 53, 69)');\ncy.contains('button', 'Register').should('be.disabled');",
+              "err": {},
+              "uuid": "d620a837-7b74-4937-a8b7-e4f6f9d356b5",
+              "parentUUID": "59b22b27-2f43-4958-b5c1-76e22f8f0b8d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should show error for weak password",
+              "fullTitle": "Header and Footer UI elements should show error for weak password",
+              "timedOut": null,
+              "duration": 2287,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.fillValidFieldsExcept({\n  password: 'fda',\n  confirmPassword: 'fsa'\n});\ncy.contains('Password has to be from 8 to 15 characters long and contain at least one integer, one capital, and one small letter').should('be.visible');",
+              "err": {},
+              "uuid": "181e45c2-4fae-4a8b-8466-8aed86bc69d7",
+              "parentUUID": "59b22b27-2f43-4958-b5c1-76e22f8f0b8d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should show error if passwords do not match",
+              "fullTitle": "Header and Footer UI elements should show error if passwords do not match",
+              "timedOut": null,
+              "duration": 3099,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.fillValidFieldsExcept({\n  password: '3e404rQ23',\n  confirmPassword: '3e404RQ23'\n});\ncy.get('.modal-footer').click();\ncy.contains('Passwords do not match').should('be.visible');",
+              "err": {},
+              "uuid": "726b6b81-963e-4f1a-95f6-18d330eab9f3",
+              "parentUUID": "59b22b27-2f43-4958-b5c1-76e22f8f0b8d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should show error if passwords invalid",
+              "fullTitle": "Header and Footer UI elements should show error if passwords invalid",
+              "timedOut": null,
+              "duration": 3179,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.fillValidFieldsExcept({\n  password: '3e404rQ23',\n  confirmPassword: '3e404RQ23'\n});\ncy.get('input[name=\"password\"]').clear();\ncy.get('input[name=\"repeatPassword\"]').clear();\ncy.get('.modal-footer').click();\ncy.contains('Password required').should('be.visible');\ncy.get('input[name=\"password\"]').should('have.css', 'border-color').and('eq', 'rgb(220, 53, 69)');\ncy.get('input[name=\"repeatPassword\"]').should('have.css', 'border-color').and('eq', 'rgb(220, 53, 69)');",
+              "err": {},
+              "uuid": "b7594f3b-4630-4d91-b9a0-a5646db98130",
+              "parentUUID": "59b22b27-2f43-4958-b5c1-76e22f8f0b8d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should successfully register a new user",
+              "fullTitle": "Header and Footer UI elements should successfully register a new user",
+              "timedOut": null,
+              "duration": 3738,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const timestamp = Date.now();\nconst email = `serhii.qa+${timestamp}@example.com`;\nconst password = 'StrongPass1';\ncy.fillValidFieldsExcept({\n  name: 'Serhii',\n  lastName: 'QA',\n  email,\n  password,\n  confirmPassword: password\n});\ncy.contains('button', 'Register').should('not.be.disabled').click();\ncy.contains('My profile').should('be.visible');\ncy.contains('Garage').should('be.visible');\nCypress.env('registeredUser', {\n  email,\n  password\n});",
+              "err": {},
+              "uuid": "1041bdd9-ad9d-4b0d-b693-cd9d3f5d1ec0",
+              "parentUUID": "59b22b27-2f43-4958-b5c1-76e22f8f0b8d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5c2018bc-bcda-4a14-911a-98d776c5c32b",
+            "9383d221-f664-4b17-8462-ded3d195eec2",
+            "d620a837-7b74-4937-a8b7-e4f6f9d356b5",
+            "181e45c2-4fae-4a8b-8466-8aed86bc69d7",
+            "726b6b81-963e-4f1a-95f6-18d330eab9f3",
+            "b7594f3b-4630-4d91-b9a0-a5646db98130",
+            "1041bdd9-ad9d-4b0d-b693-cd9d3f5d1ec0"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 23206,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.0"
+    }
+  }
+}

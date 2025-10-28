@@ -1,0 +1,162 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-10-28T19:49:45.046Z",
+    "end": "2025-10-28T19:49:58.403Z",
+    "duration": 13357,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6141d314-5bba-4233-901f-1914fba844ae",
+      "title": "",
+      "fullFile": "cypress\\e2e\\createCarPlusInterceptor.cy.js",
+      "file": "cypress\\e2e\\createCarPlusInterceptor.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "738ae0e0-f461-46aa-942f-10c83eec4049",
+          "title": "Create car test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should create a car and save its ID",
+              "fullTitle": "Create car test should create a car and save its ID",
+              "timedOut": null,
+              "duration": 4530,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_garagePage.default.addCar({\n  brand: 'BMW',\n  model: '5',\n  mileage: '105'\n});\ncy.get('@createdCarId').then(id => {\n  cy.log(`Created car ID: ${id}`);\n});",
+              "err": {},
+              "uuid": "f0d5431a-e840-40b6-bf26-92211818613c",
+              "parentUUID": "738ae0e0-f461-46aa-942f-10c83eec4049",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should find the created car in the list",
+              "fullTitle": "Create car test should find the created car in the list",
+              "timedOut": null,
+              "duration": 2539,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.wait(1000);\ncy.fixture('createdCar.json').then(carFixture => {\n  const createdCarId = carFixture.id;\n  const expectedBrand = carFixture.brand;\n  const expectedModel = carFixture.model;\n  const expectedMileage = parseInt(carFixture.mileage);\n  cy.request({\n    method: 'GET',\n    url: `${env.baseUrl}api/cars`,\n    failOnStatusCode: false\n  }).then(response => {\n    expect([200, 201]).to.include(response.status);\n    const cars = Array.isArray(response.body.data) ? response.body.data : [];\n    cy.log(`Looking for car ID: ${createdCarId}`);\n    cy.log(`Total cars returned: ${cars.length}`);\n    const foundCar = cars.find(car => car.id === createdCarId);\n    expect(foundCar, `Car with ID ${createdCarId} should exist`).to.exist;\n    expect(foundCar.brand, 'Brand should match').to.eq(expectedBrand);\n    expect(foundCar.model, 'Model should match').to.eq(expectedModel);\n    expect(foundCar.mileage, 'Mileage should match').to.eq(expectedMileage);\n  });\n});",
+              "err": {},
+              "uuid": "a8f67474-fd74-4ce1-84e7-a26cec71419c",
+              "parentUUID": "738ae0e0-f461-46aa-942f-10c83eec4049",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should create an expense and validate response",
+              "fullTitle": "Create car test should create an expense and validate response",
+              "timedOut": null,
+              "duration": 2282,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.wait(1000);\ncy.fixture('createdCar.json').then(carFixture => {\n  const carId = carFixture.id;\n  const expenseData = {\n    reportedAt: '2025-10-28',\n    mileage: 2023,\n    liters: 105,\n    totalCost: 2023\n  };\n  const {\n    liters,\n    totalCost\n  } = expenseData;\n  cy.createExpense(carId, expenseData);\n  cy.get('@createdExpense').then(expense => {\n    cy.log(`Expense created with ID: ${expense.id}`);\n  });\n});",
+              "err": {},
+              "uuid": "df7e87ed-1c36-4d47-9213-0c2a026146b2",
+              "parentUUID": "738ae0e0-f461-46aa-942f-10c83eec4049",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should find the expense in UI for the created car",
+              "fullTitle": "Create car test should find the expense in UI for the created car",
+              "timedOut": null,
+              "duration": 2449,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.wait(1000);\ncy.fixture('createdCar.json').then(carFixture => {\n  const brand = carFixture.brand;\n  cy.fixture('createdExpense.json').then(expense => {\n    cy.get('a[href=\"/panel/expenses\"]').contains('Fuel expenses').click();\n    cy.get('table.expenses_table').should('contain', '28.10.2025').and('contain', '105L').and('contain', '2023.00 USD');\n  });\n});",
+              "err": {},
+              "uuid": "aff5aa6c-1e12-481b-a153-e4e26afb5bdc",
+              "parentUUID": "738ae0e0-f461-46aa-942f-10c83eec4049",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "f0d5431a-e840-40b6-bf26-92211818613c",
+            "a8f67474-fd74-4ce1-84e7-a26cec71419c",
+            "df7e87ed-1c36-4d47-9213-0c2a026146b2",
+            "aff5aa6c-1e12-481b-a153-e4e26afb5bdc"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 11800,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.0"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 1,
+    "pending": 0,
+    "failures": 3,
+    "start": "2025-10-27T15:55:26.171Z",
+    "end": "2025-10-27T15:55:36.955Z",
+    "duration": 10784,
+    "testsRegistered": 4,
+    "passPercent": 25,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "c233b7cb-4b7f-4068-8677-1b22ef1d857d",
+      "title": "",
+      "fullFile": "cypress\\e2e\\createCarPlusInterceptor.cy.js",
+      "file": "cypress\\e2e\\createCarPlusInterceptor.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0b437ee5-2d9a-4183-9723-d75b2967c272",
+          "title": "Create car test (broken version)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should create a car and save its ID",
+              "fullTitle": "Create car test (broken version) should create a car and save its ID",
+              "timedOut": null,
+              "duration": 4447,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_garagePage.default.addCar({\n  brand: 'BMW',\n  model: '5',\n  mileage: '60000'\n});\ncy.get('@createdCarId').then(id => {\n  cy.log(`Created car ID: ${id}`);\n});",
+              "err": {},
+              "uuid": "274a38a2-2484-4477-9acc-cf72470cd0d9",
+              "parentUUID": "0b437ee5-2d9a-4183-9723-d75b2967c272",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should find the created car in the list",
+              "fullTitle": "Create car test (broken version) should find the created car in the list",
+              "timedOut": null,
+              "duration": 1890,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.fixture('createdCar.json').then(carFixture => {\n  const createdCarId = carFixture.id;\n  const expectedBrand = carFixture.brand;\n  const expectedModel = carFixture.model;\n  const expectedMileage = parseInt(carFixture.mileage);\n  cy.request({\n    method: 'GET',\n    url: `${env.baseUrl}/api/cars`,\n    auth: {\n      username: 'guest',\n      password: 'welcome2qauto'\n    }\n  }).then(response => {\n    expect(response.status).to.eq(200);\n    const cars = response.body.cars || response.body;\n    const foundCar = cars.find(car => car.id === createdCarId);\n    expect(foundCar).to.exist;\n    expect(foundCar.brand).to.eq(expectedBrand);\n    expect(foundCar.model).to.eq(expectedModel);\n    expect(foundCar.mileage).to.eq(expectedMileage);\n  });\n});",
+              "err": {
+                "message": "CypressError: `cy.request()` failed on:\n\nhttps://guest:welcome2qauto@qauto.forstudy.space//api/cars\n\nThe response we received from your web server was:\n\n  > 404: Not Found\n\nThis was considered a failure because the status code was not `2xx` or `3xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`\n\n-----------------------------------------------------------\n\nThe request we sent was:\n\nMethod: GET\nURL: https://guest:welcome2qauto@qauto.forstudy.space//api/cars\nHeaders: {\n  \"Connection\": \"keep-alive\",\n  \"user-agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/15.4.0 Chrome/138.0.7204.251 Electron/37.6.0 Safari/537.36\",\n  \"accept\": \"*/*\",\n  \"authorization\": \"Basic Z3Vlc3Q6d2VsY29tZTJxYXV0bw==\",\n  \"accept-encoding\": \"gzip, deflate\"\n}\n\n-----------------------------------------------------------\n\nThe response we got was:\n\nStatus: 404 - Not Found\nHeaders: {\n  \"server\": \"nginx\",\n  \"date\": \"Mon, 27 Oct 2025 15:55:32 GMT\",\n  \"content-type\": \"text/html; charset=utf-8\",\n  \"transfer-encoding\": \"chunked\",\n  \"connection\": \"keep-alive\",\n  \"x-powered-by\": \"Express\",\n  \"vary\": \"Origin\",\n  \"access-control-allow-credentials\": \"true\",\n  \"content-security-policy\": \"default-src 'none'\",\n  \"x-content-type-options\": \"nosniff\",\n  \"content-encoding\": \"gzip\"\n}\nBody: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET //api/cars</pre>\n</body>\n</html>\n\nhttps://on.cypress.io/request",
+                "estack": "CypressError: `cy.request()` failed on:\n\nhttps://guest:welcome2qauto@qauto.forstudy.space//api/cars\n\nThe response we received from your web server was:\n\n  > 404: Not Found\n\nThis was considered a failure because the status code was not `2xx` or `3xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`\n\n-----------------------------------------------------------\n\nThe request we sent was:\n\nMethod: GET\nURL: https://guest:welcome2qauto@qauto.forstudy.space//api/cars\nHeaders: {\n  \"Connection\": \"keep-alive\",\n  \"user-agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/15.4.0 Chrome/138.0.7204.251 Electron/37.6.0 Safari/537.36\",\n  \"accept\": \"*/*\",\n  \"authorization\": \"Basic Z3Vlc3Q6d2VsY29tZTJxYXV0bw==\",\n  \"accept-encoding\": \"gzip, deflate\"\n}\n\n-----------------------------------------------------------\n\nThe response we got was:\n\nStatus: 404 - Not Found\nHeaders: {\n  \"server\": \"nginx\",\n  \"date\": \"Mon, 27 Oct 2025 15:55:32 GMT\",\n  \"content-type\": \"text/html; charset=utf-8\",\n  \"transfer-encoding\": \"chunked\",\n  \"connection\": \"keep-alive\",\n  \"x-powered-by\": \"Express\",\n  \"vary\": \"Origin\",\n  \"access-control-allow-credentials\": \"true\",\n  \"content-security-policy\": \"default-src 'none'\",\n  \"x-content-type-options\": \"nosniff\",\n  \"content-encoding\": \"gzip\"\n}\nBody: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET //api/cars</pre>\n</body>\n</html>\n\nhttps://on.cypress.io/request\n    at <unknown> (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:135597:72)\n    at tryCatcher (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:1671:18)\n    at _drainQueueStep (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:2377:12)\n    at _drainQueue (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:2370:9)\n    at Async._drainQueues (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:2386:5)\n    at Async.drainQueues (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:2256:14)\nFrom Your Spec Code:\n    at Context.eval (webpack://aqa_advanced_v3/./cypress/e2e/createCarPlusInterceptor.cy.js:30:11)\n    at getRet (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:122067:20)\n    at tryCatcher (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:122078:66)\n    at Context.then (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:122329:21)\n    at wrapped (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:145489:19)",
+                "diff": null
+              },
+              "uuid": "741f8911-2724-466b-9c02-c2249b667245",
+              "parentUUID": "0b437ee5-2d9a-4183-9723-d75b2967c272",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should create an expense and validate response",
+              "fullTitle": "Create car test (broken version) should create an expense and validate response",
+              "timedOut": null,
+              "duration": 1644,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.fixture('createdCar.json').then(carFixture => {\n  const carId = carFixture.id;\n  const expenseData = {\n    reportedAt: '2025-10-27',\n    mileage: 60001,\n    liters: 40,\n    totalCost: 1200\n  };\n  cy.createExpense(carId, expenseData);\n  cy.get('@createdExpense').then(expense => {\n    cy.log(`Expense created with ID: ${expense.id}`);\n  });\n});",
+              "err": {
+                "message": "AssertionError: expected 401 to equal 201",
+                "estack": "AssertionError: expected 401 to equal 201\n    at Context.eval (webpack://aqa_advanced_v3/./cypress/support/commands.js:82:31)\n    at getRet (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:122067:20)\n    at tryCatcher (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:122078:66)\n    at Context.then (https://qauto.forstudy.space/__cypress/runner/cypress_runner.js:122329:21)",
+                "diff": "- 401\n+ 201\n"
+              },
+              "uuid": "362b2a6f-4dba-4f0f-bbff-fdfba7d625df",
+              "parentUUID": "0b437ee5-2d9a-4183-9723-d75b2967c272",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should find the expense in UI for the created car",
+              "fullTitle": "Create car test (broken version) should find the expense in UI for the created car",
+              "timedOut": null,
+              "duration": 1280,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.fixture('createdCar.json').then(carFixture => {\n  const brand = carFixture.brand;\n  cy.fixture('createdExpense.json').then(expense => {\n    _garagePage.default.openFuelExpensesForCar(brand);\n    _garagePage.default.verifyFuelExpense({\n      liters: expense.liters.toString(),\n      totalCost: expense.totalCost.toString(),\n      date: formatDate(expense.reportedAt) // '27.10.2025'\n    });\n  });\n});",
+              "err": {
+                "message": "Error: A fixture file could not be found at any of the following paths:\n\n    > cypress\\fixtures\\createdExpense.json\n    > cypress\\fixtures\\createdExpense.json.[ext]\n\nCypress looked for these file extensions at the provided path:\n\n    > .json, .js, .coffee, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip\n\nProvide a path to an existing fixture file.",
+                "estack": "Error: A fixture file could not be found at any of the following paths:\n\n    > cypress\\fixtures\\createdExpense.json\n    > cypress\\fixtures\\createdExpense.json.[ext]\n\nCypress looked for these file extensions at the provided path:\n\n    > .json, .js, .coffee, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip\n\nProvide a path to an existing fixture file.\n    at Object.<anonymous> (<embedded>:2557:245158)\n    at Object.tryCatcher (C:\\Users\\kosol\\AppData\\Local\\Cypress\\Cache\\15.4.0\\Cypress\\resources\\app\\node_modules\\bluebird\\js\\release\\util.js:16:23)\n    at Promise._settlePromiseFromHandler (C:\\Users\\kosol\\AppData\\Local\\Cypress\\Cache\\15.4.0\\Cypress\\resources\\app\\node_modules\\bluebird\\js\\release\\promise.js:512:31)\n    at Promise._settlePromise (C:\\Users\\kosol\\AppData\\Local\\Cypress\\Cache\\15.4.0\\Cypress\\resources\\app\\node_modules\\bluebird\\js\\release\\promise.js:569:18)\n    at Promise._settlePromise0 (C:\\Users\\kosol\\AppData\\Local\\Cypress\\Cache\\15.4.0\\Cypress\\resources\\app\\node_modules\\bluebird\\js\\release\\promise.js:614:10)\n    at Promise._settlePromises (C:\\Users\\kosol\\AppData\\Local\\Cypress\\Cache\\15.4.0\\Cypress\\resources\\app\\node_modules\\bluebird\\js\\release\\promise.js:694:18)\n    at Promise._fulfill (C:\\Users\\kosol\\AppData\\Local\\Cypress\\Cache\\15.4.0\\Cypress\\resources\\app\\node_modules\\bluebird\\js\\release\\promise.js:638:18)\n    at <unknown> (C:\\Users\\kosol\\AppData\\Local\\Cypress\\Cache\\15.4.0\\Cypress\\resources\\app\\node_modules\\bluebird\\js\\release\\nodeback.js:42:21)\n    at s (<embedded>:251:108692)\n    at D.<anonymous> (<embedded>:2551:171775)\n    at D.emit (node:events:519:28)\n    at D._finish (<embedded>:2551:172705)\n    at l (<embedded>:2551:172096)\n    at D._processSimple2 (<embedded>:2551:177862)\n    at <unknown> (<embedded>:2551:177715)\n    at D._stat2 (<embedded>:2551:178780)\n    at <unknown> (<embedded>:2551:178627)\n    at s (<embedded>:1096:27266)\n    at s (<embedded>:251:108692)\n    at r (<embedded>:2622:13683)\n    at FSReqCallback.oncomplete (node:fs:197:21)",
+                "diff": null
+              },
+              "uuid": "b7f32b2b-0707-4a44-915a-53cb6e544b87",
+              "parentUUID": "0b437ee5-2d9a-4183-9723-d75b2967c272",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "274a38a2-2484-4477-9acc-cf72470cd0d9"
+          ],
+          "failures": [
+            "741f8911-2724-466b-9c02-c2249b667245",
+            "362b2a6f-4dba-4f0f-bbff-fdfba7d625df",
+            "b7f32b2b-0707-4a44-915a-53cb6e544b87"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 9261,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.0"
+    }
+  }
+}

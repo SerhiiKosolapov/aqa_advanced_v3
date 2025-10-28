@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-10-24T18:02:27.876Z",
+    "end": "2025-10-24T18:02:32.526Z",
+    "duration": 4650,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "0b036eff-017d-4c58-a3d7-85eb41f79988",
+      "title": "",
+      "fullFile": "cypress\\e2e\\testBrokenCreateCars.cy.js",
+      "file": "cypress\\e2e\\testBrokenCreateCars.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d580fc55-7876-49cc-bec7-9f325bc1294c",
+          "title": "Create car test (broken version)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should create a car and verify it appears in the list",
+              "fullTitle": "Create car test (broken version) should create a car and verify it appears in the list",
+              "timedOut": null,
+              "duration": 3792,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_garagePage.default.openAddCarModal();\n_garagePage.default.fillCarForm({\n  brand: 'BMW',\n  model: '5',\n  mileage: '60000'\n});\n_garagePage.default.submitCarForm();\n_garagePage.default.verifyCarAdded({\n  brand: 'BMW',\n  model: '5',\n  mileage: '60000'\n});",
+              "err": {},
+              "uuid": "e7b0c365-1504-4cfc-9ba7-6f4101a7c652",
+              "parentUUID": "d580fc55-7876-49cc-bec7-9f325bc1294c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e7b0c365-1504-4cfc-9ba7-6f4101a7c652"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3792,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.0"
+    }
+  }
+}
