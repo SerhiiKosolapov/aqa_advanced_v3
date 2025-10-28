@@ -60,3 +60,27 @@ Cypress.Commands.overwrite('type', (originalFn, element, text, options) => {
 
   return originalFn(element, text, options);
 });
+
+Cypress.Commands.add('createExpense', (carId, expenseData) => {
+  cy.request({
+    method: 'POST',
+    url: '/api/expenses',
+    body: { carId, ...expenseData },
+    failOnStatusCode: false,
+  }).then((response) => {
+    expect([200, 201]).to.include(response.status);
+
+    expect(response.body.status).to.eq('ok');
+
+    const data = response.body.data;
+    expect(data).to.have.property('id');
+    expect(data.carId).to.eq(carId);
+    expect(data.reportedAt).to.eq(expenseData.reportedAt);
+    expect(data.mileage).to.eq(expenseData.mileage);
+    expect(data.liters).to.eq(expenseData.liters);
+    expect(data.totalCost).to.eq(expenseData.totalCost);
+
+    cy.wrap(data).as('createdExpense');
+  });
+});
+

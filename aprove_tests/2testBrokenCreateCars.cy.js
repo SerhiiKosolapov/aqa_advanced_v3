@@ -1,6 +1,6 @@
-import loginPage from '../Pages/loginPage';
-import garagePage from '../Pages/garagePage';
-const env = require('../env/valid.env.js');
+import loginPage from '../Pages/loginPage.js';
+import garagePage from '../Pages/garagePage.js';
+const env = require('../env/broken.env.js');
 
 describe('Create car test (broken version)', () => {
   beforeEach(() => {
